@@ -1,0 +1,38 @@
+name: Build APK FAMIBISYAUQIN
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan folder proyek
+        run: |
+          if [ -f FAMIBISYAUQIN-proyek.zip ]; then
+            unzip -q FAMIBISYAUQIN-proyek.zip -d proyek
+            echo "DIR=proyek" >> $GITHUB_ENV
+          else
+            echo "DIR=." >> $GITHUB_ENV
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Pasang dependensi
+        run: cd "$DIR" && npm install
+      - name: Salin aplikasi ke Android
+        run: cd "$DIR" && npx cap sync android
+      - name: Build APK
+        run: |
+          cd "$DIR/android"
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Simpan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FAMIBISYAUQIN-apk
+          path: ${{ env.DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
