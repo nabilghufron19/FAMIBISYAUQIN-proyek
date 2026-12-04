@@ -23,7 +23,11 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Pasang dependensi
-        run: cd "$DIR" && npm install && npm install -D typescript
+        run: |
+          cd "$DIR"
+          npm install
+          rm -f capacitor.config.ts
+          echo '{"appId":"com.pribadi.famibisyauqin","appName":"FAMIBISYAUQIN","webDir":"www"}' > capacitor.config.json
       - name: Salin aplikasi ke Android
         run: cd "$DIR" && npx cap sync android
       - name: Build APK
