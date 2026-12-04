@@ -23,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Pasang dependensi
-        run: cd "$DIR" && npm install
+        run: cd "$DIR" && npm install && npm install -D typescript
       - name: Salin aplikasi ke Android
         run: cd "$DIR" && npx cap sync android
       - name: Build APK
